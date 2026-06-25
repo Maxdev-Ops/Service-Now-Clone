@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABSA Flex Cube - Incident Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2h304tOOfM9NNdvQsYYGdUvrZrEMypcy-KQ&s" 
+                     alt="ABSA Logo" class="logo">
+                <div>
+                    <div class="system-title">Flex Cube Core Banking Support</div>
+                    <div class="system-subtitle">Incident Management System</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="incident-list.html">Incidents</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="import.html">Import</a></li>
+                </ul>
+            </nav>
+            <div id="user-info" style="color: var(--absa-gray); font-size: 12px; text-align: right;"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Overview of incident management activities</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Incidents</div>
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-subtitle">All time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">New</div>
+                <div class="stat-value" id="stat-new">0</div>
+                <div class="stat-subtitle">Awaiting assignment</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">In Progress</div>
+                <div class="stat-value" id="stat-in-progress">0</div>
+                <div class="stat-subtitle">Being worked on</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Resolved</div>
+                <div class="stat-value" id="stat-resolved">0</div>
+                <div class="stat-subtitle">Pending closure</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div class="card-body">
+                <div class="flex gap-2 flex-wrap">
+                    <a href="incident-form.html" class="btn btn-primary btn-lg">+ Create New Incident</a>
+                    <a href="incident-list.html" class="btn btn-secondary btn-lg">View All Incidents</a>
+                    <a href="reports.html" class="btn btn-secondary btn-lg">Generate Report</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Priority Distribution -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Priority Distribution</h2>
+            </div>
+            <div class="card-body">
+                <div class="stats-grid">
+                    <div>
+                        <div class="stat-label">Critical</div>
+                        <div class="stat-value priority-critical" id="stat-critical">0</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">High</div>
+                        <div class="stat-value priority-high" id="stat-high">0</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Medium</div>
+                        <div class="stat-value priority-medium" id="stat-medium">0</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Low</div>
+                        <div class="stat-value priority-low" id="stat-low">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flex Cube Module Distribution -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">By Flex Cube Module</h2>
+            </div>
+            <div class="card-body">
+                <div id="module-stats" class="stats-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Incidents -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Incidents</h2>
+                <a href="incident-list.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Incident #</th>
+                                <th>Title</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Module</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-incidents">
+                            <tr>
+                                <td colspan="7" class="text-center">No incidents found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="notifications.js"></script>
+    <script>
+        // Check authentication
+        if (!Auth.requireAuth()) {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px;">Redirecting to login...</div>';
+        }
+        // Display user info
+        const currentUser = Auth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById('user-info').innerHTML = `
+                ${currentUser.name}<br>
+                <span style="font-size: 11px;">${currentUser.group}</span><br>
+                <a href="#" onclick="Auth.logout(); window.location.href='login.html'; return false;" 
+                   style="color: var(--absa-red); text-decoration: none; font-size: 11px;">Logout</a>
+            `;
+        }
+    </script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

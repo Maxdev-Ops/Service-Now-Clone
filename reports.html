@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - ABSA Flex Cube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2h304tOOfM9NNdvQsYYGdUvrZrEMypcy-KQ&s" 
+                     alt="ABSA Logo" class="logo">
+                <div>
+                    <div class="system-title">Flex Cube Core Banking Support</div>
+                    <div class="system-subtitle">Incident Management System</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="incident-list.html">Incidents</a></li>
+                    <li><a href="reports.html" class="active">Reports</a></li>
+                    <li><a href="import.html">Import</a></li>
+                </ul>
+            </nav>
+            <div id="user-info" style="color: var(--absa-gray); font-size: 12px; text-align: right;"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Reports & Export</h1>
+            <p class="page-subtitle">Generate reports and export incident data</p>
+        </div>
+
+        <!-- Report Configuration -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Report Configuration</h2>
+            </div>
+            <div class="card-body">
+                <form id="report-form">
+                    <!-- Date Range -->
+                    <div class="flex gap-2 flex-wrap">
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="date-from" class="form-label">From Date</label>
+                            <input type="date" id="date-from" class="form-control">
+                            <small class="form-text">Leave empty for all dates</small>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="date-to" class="form-label">To Date</label>
+                            <input type="date" id="date-to" class="form-control">
+                            <small class="form-text">Leave empty for all dates</small>
+                        </div>
+                    </div>
+
+                    <!-- Report Type -->
+                    <div class="form-group">
+                        <label for="report-type" class="form-label">Report Type</label>
+                        <select id="report-type" class="form-control">
+                            <option value="all">All Incidents</option>
+                            <option value="by-status">By Status</option>
+                            <option value="by-priority">By Priority</option>
+                            <option value="by-category">By Category</option>
+                            <option value="by-module">By Flex Cube Module</option>
+                            <option value="unresolved">Unresolved Incidents</option>
+                            <option value="critical-high">Critical & High Priority</option>
+                        </select>
+                    </div>
+
+                    <!-- Filters (shown based on report type) -->
+                    <div id="filter-options" class="hidden">
+                        <div class="form-group">
+                            <label for="filter-value" class="form-label">Filter Value</label>
+                            <select id="filter-value" class="form-control">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Include Options -->
+                    <div class="form-group">
+                        <label class="form-label">Include in Report</label>
+                        <div class="flex gap-2 flex-wrap">
+                            <label style="display: flex; align-items: center; gap: 4px;">
+                                <input type="checkbox" id="include-summary" checked>
+                                Summary Statistics
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 4px;">
+                                <input type="checkbox" id="include-details" checked>
+                                Incident Details
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 4px;">
+                                <input type="checkbox" id="include-charts">
+                                Charts (PDF only)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Export Format -->
+                    <div class="form-group">
+                        <label class="form-label">Export Format</label>
+                        <div class="flex gap-2">
+                            <button type="button" id="btn-export-csv" class="btn btn-primary">
+                                Export as CSV
+                            </button>
+                            <button type="button" id="btn-export-pdf" class="btn btn-primary">
+                                Export as PDF (Print)
+                            </button>
+                            <button type="button" id="btn-preview" class="btn btn-secondary">
+                                Preview Report
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Report Preview -->
+        <div class="card" id="preview-card" style="display: none;">
+            <div class="card-header">
+                <h2 class="card-title">Report Preview</h2>
+                <button id="btn-close-preview" class="btn btn-secondary btn-sm">Close</button>
+            </div>
+            <div class="card-body" id="report-preview">
+                <!-- Preview content populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Quick Export Options -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Quick Export</h2>
+            </div>
+            <div class="card-body">
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="quickExport('all')" class="btn btn-secondary">
+                        Export All Incidents (CSV)
+                    </button>
+                    <button onclick="quickExport('new')" class="btn btn-secondary">
+                        Export New Incidents (CSV)
+                    </button>
+                    <button onclick="quickExport('in-progress')" class="btn btn-secondary">
+                        Export In Progress (CSV)
+                    </button>
+                    <button onclick="quickExport('unresolved')" class="btn btn-secondary">
+                        Export Unresolved (CSV)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Data Management</h2>
+            </div>
+            <div class="card-body">
+                <div class="flex gap-2 flex-wrap align-center">
+                    <button id="btn-backup" class="btn btn-success">
+                        Backup All Data (JSON)
+                    </button>
+                    <button id="btn-restore" class="btn btn-secondary">
+                        Restore from Backup
+                    </button>
+                    <input type="file" id="restore-file" accept=".json" style="display: none;">
+                    <div style="margin-left: auto; color: var(--absa-gray); font-size: 12px;" id="storage-info">
+                        <!-- Storage info populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="notifications.js"></script>
+    <script>
+        if (!Auth.requireAuth()) {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px;">Redirecting to login...</div>';
+        }
+        const currentUser = Auth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById('user-info').innerHTML = `
+                ${currentUser.name}<br>
+                <span style="font-size: 11px;">${currentUser.group}</span><br>
+                <a href="#" onclick="Auth.logout(); window.location.href='login.html'; return false;" 
+                   style="color: var(--absa-red); text-decoration: none; font-size: 11px;">Logout</a>
+            `;
+        }
+    </script>
+    <script src="reports.js"></script>
+</body>
+</html>

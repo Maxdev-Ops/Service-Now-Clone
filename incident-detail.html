@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Details - ABSA Flex Cube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2h304tOOfM9NNdvQsYYGdUvrZrEMypcy-KQ&s" 
+                     alt="ABSA Logo" class="logo">
+                <div>
+                    <div class="system-title">Flex Cube Core Banking Support</div>
+                    <div class="system-subtitle">Incident Management System</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="incident-list.html">Incidents</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="import.html">Import</a></li>
+                </ul>
+            </nav>
+            <div id="user-info" style="color: var(--absa-gray); font-size: 12px; text-align: right;"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="flex justify-between align-center flex-wrap gap-2">
+                <div>
+                    <h1 class="page-title" id="incident-title">Incident Details</h1>
+                    <p class="page-subtitle" id="incident-subtitle">Loading...</p>
+                </div>
+                <div class="flex gap-1 flex-wrap">
+                    <a href="#" id="btn-edit" class="btn btn-primary">Edit</a>
+                    <button id="btn-delete" class="btn btn-danger">Delete</button>
+                    <button id="btn-export-pdf" class="btn btn-secondary">Export PDF</button>
+                    <a href="incident-list.html" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incident Information -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Incident Information</h2>
+                <div id="status-badge"></div>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                    <div>
+                        <div class="stat-label">Incident Number</div>
+                        <div class="stat-value" style="font-size: 24px;" id="detail-id">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Priority</div>
+                        <div id="detail-priority">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Category</div>
+                        <div id="detail-category" style="font-size: 16px; font-weight: 500; margin-top: 4px;">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Flex Cube Module</div>
+                        <div id="detail-module" style="font-size: 16px; font-weight: 500; margin-top: 4px;">-</div>
+                    </div>
+                </div>
+
+                <hr style="margin: var(--spacing-lg) 0; border: none; border-top: 1px solid var(--absa-border);">
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                    <div>
+                        <div class="stat-label">Impact</div>
+                        <div id="detail-impact" style="font-size: 16px; margin-top: 4px;">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Urgency</div>
+                        <div id="detail-urgency" style="font-size: 16px; margin-top: 4px;">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Assignment Group</div>
+                        <div id="detail-group" style="font-size: 16px; margin-top: 4px;">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Assigned To</div>
+                        <div id="detail-assigned" style="font-size: 16px; margin-top: 4px;">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Requester</div>
+                        <div id="detail-requester" style="font-size: 16px; margin-top: 4px;">-</div>
+                    </div>
+                </div>
+
+                <hr style="margin: var(--spacing-lg) 0; border: none; border-top: 1px solid var(--absa-border);">
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                    <div>
+                        <div class="stat-label">Created</div>
+                        <div id="detail-created" style="font-size: 14px; margin-top: 4px;">-</div>
+                    </div>
+                    <div>
+                        <div class="stat-label">Last Updated</div>
+                        <div id="detail-updated" style="font-size: 14px; margin-top: 4px;">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Title</h2>
+            </div>
+            <div class="card-body">
+                <p id="detail-title" style="font-size: 16px; font-weight: 500;">-</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Detailed Description</h2>
+            </div>
+            <div class="card-body">
+                <p id="detail-description" style="white-space: pre-wrap;">-</p>
+            </div>
+        </div>
+
+        <!-- Resolution Notes -->
+        <div class="card" id="resolution-card">
+            <div class="card-header">
+                <h2 class="card-title">Resolution Notes</h2>
+            </div>
+            <div class="card-body">
+                <p id="detail-resolution" style="white-space: pre-wrap;">-</p>
+            </div>
+        </div>
+
+        <!-- Attachments -->
+        <div class="card" id="attachments-card">
+            <div class="card-header">
+                <h2 class="card-title">Attachments</h2>
+            </div>
+            <div class="card-body">
+                <div id="detail-attachments">No attachments</div>
+            </div>
+        </div>
+
+        <!-- Work Notes -->
+        <div class="card" id="work-notes-card">
+            <div class="card-header">
+                <h2 class="card-title">Work Notes</h2>
+            </div>
+            <div class="card-body">
+                <!-- Add Work Note Form -->
+                <div style="margin-bottom: 24px; padding: 16px; background: var(--absa-light-gray); border-radius: var(--radius-sm);">
+                    <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Add Work Note</h3>
+                    <textarea id="new-work-note" 
+                              class="form-control" 
+                              rows="3"
+                              placeholder="Document your investigation, findings, or actions taken..."></textarea>
+                    <button id="btn-add-work-note" class="btn btn-primary" style="margin-top: 8px;">
+                        Add Work Note
+                    </button>
+                </div>
+
+                <!-- Work Notes List -->
+                <div id="work-notes-list">
+                    <p style="color: var(--absa-gray);">No work notes recorded</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Activity Log</h2>
+            </div>
+            <div class="card-body">
+                <div id="activity-log" style="max-height: 400px; overflow-y: auto;">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Delete</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete incident <strong id="delete-incident-id"></strong>?</p>
+                <p>This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
+                <button id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="notifications.js"></script>
+    <script>
+        if (!Auth.requireAuth()) {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px;">Redirecting to login...</div>';
+        }
+        const currentUser = Auth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById('user-info').innerHTML = `
+                ${currentUser.name}<br>
+                <span style="font-size: 11px;">${currentUser.group}</span><br>
+                <a href="#" onclick="Auth.logout(); window.location.href='login.html'; return false;" 
+                   style="color: var(--absa-red); text-decoration: none; font-size: 11px;">Logout</a>
+            `;
+        }
+    </script>
+    <script src="incident-detail.js"></script>
+</body>
+</html>

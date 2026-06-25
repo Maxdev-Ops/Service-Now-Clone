@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Form - ABSA Flex Cube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2h304tOOfM9NNdvQsYYGdUvrZrEMypcy-KQ&s" 
+                     alt="ABSA Logo" class="logo">
+                <div>
+                    <div class="system-title">Flex Cube Core Banking Support</div>
+                    <div class="system-subtitle">Incident Management System</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="incident-list.html">Incidents</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="import.html">Import</a></li>
+                </ul>
+            </nav>
+            <div id="user-info" style="color: var(--absa-gray); font-size: 12px; text-align: right;"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title" id="form-title">Create New Incident</h1>
+            <p class="page-subtitle">Fill out the form below to create or update an incident</p>
+        </div>
+
+        <div class="card">
+            <form id="incident-form">
+                <!-- Incident Number (Read-only for edit) -->
+                <div class="form-group hidden" id="incident-number-group">
+                    <label class="form-label">Incident Number</label>
+                    <input type="text" id="incident-number" class="form-control" readonly>
+                </div>
+
+                <!-- Title -->
+                <div class="form-group">
+                    <label for="title" class="form-label required">Title / Short Description</label>
+                    <input type="text" 
+                           id="title" 
+                           name="title" 
+                           class="form-control" 
+                           placeholder="Brief description of the incident"
+                           required>
+                    <small class="form-text">Provide a concise summary of the issue</small>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description" class="form-label required">Detailed Description</label>
+                    <textarea id="description" 
+                              name="description" 
+                              class="form-control" 
+                              rows="5"
+                              placeholder="Provide detailed information about the incident including steps to reproduce, error messages, etc."
+                              required></textarea>
+                </div>
+
+                <!-- Priority and Status -->
+                <div class="flex gap-2 flex-wrap">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="priority" class="form-label required">Priority</label>
+                        <select id="priority" name="priority" class="form-control" required>
+                            <option value="">Select Priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="status" class="form-label required">Status</label>
+                        <select id="status" name="status" class="form-control" required>
+                            <option value="">Select Status</option>
+                            <option value="New" selected>New</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category and Flex Cube Module -->
+                <div class="flex gap-2 flex-wrap">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="category" class="form-label required">Category</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Network">Network</option>
+                            <option value="Banking System">Banking System</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="flexCubeModule" class="form-label required">Flex Cube Module</label>
+                        <select id="flexCubeModule" name="flexCubeModule" class="form-control" required>
+                            <option value="">Select Module</option>
+                            <option value="GL">GL - General Ledger</option>
+                            <option value="Customer">Customer</option>
+                            <option value="Loans">Loans</option>
+                            <option value="Deposits">Deposits</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Impact and Urgency -->
+                <div class="flex gap-2 flex-wrap">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="impact" class="form-label required">Impact</label>
+                        <select id="impact" name="impact" class="form-control" required>
+                            <option value="">Select Impact</option>
+                            <option value="Low">Low - Minimal impact</option>
+                            <option value="Medium">Medium - Some users affected</option>
+                            <option value="High">High - Many users affected</option>
+                            <option value="Critical">Critical - Business critical</option>
+                        </select>
+                        <small class="form-text">How many users/systems are affected?</small>
+                    </div>
+
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="urgency" class="form-label required">Urgency</label>
+                        <select id="urgency" name="urgency" class="form-control" required>
+                            <option value="">Select Urgency</option>
+                            <option value="Low">Low - Can wait</option>
+                            <option value="Medium">Medium - Within days</option>
+                            <option value="High">High - Within hours</option>
+                            <option value="Critical">Critical - Immediate</option>
+                        </select>
+                        <small class="form-text">How quickly does this need resolution?</small>
+                    </div>
+                </div>
+
+                <!-- Assignment Group and Assigned To -->
+                <div class="flex gap-2 flex-wrap">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="assignmentGroup" class="form-label">Assignment Group</label>
+                        <select id="assignmentGroup" name="assignmentGroup" class="form-control">
+                            <option value="">Select Group</option>
+                            <!-- Populated by JavaScript -->
+                        </select>
+                        <small class="form-text">Team responsible for this incident</small>
+                    </div>
+
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="assignedTo" class="form-label">Assigned To</label>
+                        <select id="assignedTo" name="assignedTo" class="form-control">
+                            <option value="">Unassigned</option>
+                            <!-- Populated by JavaScript -->
+                        </select>
+                        <small class="form-text">Person responsible for resolving</small>
+                    </div>
+                </div>
+
+                <!-- Requester -->
+                <div class="form-group">
+                    <label for="requester" class="form-label">Requester / Reporter</label>
+                    <input type="text" 
+                           id="requester" 
+                           name="requester" 
+                           class="form-control" 
+                           placeholder="Name of person reporting">
+                    <small class="form-text">Who reported this incident?</small>
+                </div>
+
+                <!-- Resolution Notes -->
+                <div class="form-group">
+                    <label for="resolutionNotes" class="form-label">Resolution Notes</label>
+                    <textarea id="resolutionNotes" 
+                              name="resolutionNotes" 
+                              class="form-control" 
+                              rows="4"
+                              placeholder="Document the resolution steps and outcome (typically filled when incident is resolved)"></textarea>
+                    <small class="form-text">Describe how the issue was resolved</small>
+                </div>
+
+                <!-- Attachments -->
+                <div class="form-group">
+                    <label for="attachments" class="form-label">Attachments</label>
+                    <input type="file" 
+                           id="attachments" 
+                           name="attachments" 
+                           class="form-control" 
+                           multiple
+                           accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+                    <small class="form-text">Upload screenshots, logs, or documents (max 1MB per file). Current attachments shown below.</small>
+                    <div id="current-attachments" class="mt-2"></div>
+                    <div id="attachment-preview" class="mt-2"></div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <span id="submit-text">Create Incident</span>
+                    </button>
+                    <a href="incident-list.html" class="btn btn-secondary btn-lg">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="notifications.js"></script>
+    <script>
+        if (!Auth.requireAuth()) {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px;">Redirecting to login...</div>';
+        }
+        const currentUser = Auth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById('user-info').innerHTML = `
+                ${currentUser.name}<br>
+                <span style="font-size: 11px;">${currentUser.group}</span><br>
+                <a href="#" onclick="Auth.logout(); window.location.href='login.html'; return false;" 
+                   style="color: var(--absa-red); text-decoration: none; font-size: 11px;">Logout</a>
+            `;
+        }
+    </script>
+    <script src="incident-form.js"></script>
+</body>
+</html>

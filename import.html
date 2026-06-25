@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Incidents - ABSA Flex Cube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2h304tOOfM9NNdvQsYYGdUvrZrEMypcy-KQ&s" 
+                     alt="ABSA Logo" class="logo">
+                <div>
+                    <div class="system-title">Flex Cube Core Banking Support</div>
+                    <div class="system-subtitle">Incident Management System</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="incident-list.html">Incidents</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="import.html" class="active">Import</a></li>
+                </ul>
+            </nav>
+            <div id="user-info" style="color: var(--absa-gray); font-size: 12px;"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Import Incidents</h1>
+            <p class="page-subtitle">Import incidents from JSON file or load sample data</p>
+        </div>
+
+        <!-- Quick Load Sample Data -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Load Sample Data</h2>
+            </div>
+            <div class="card-body">
+                <p style="margin-bottom: 16px;">Load 15 sample incidents with realistic data including work notes and assignments.</p>
+                <button id="btn-load-sample" class="btn btn-primary">
+                    Load Sample Incidents
+                </button>
+            </div>
+        </div>
+
+        <!-- Import from File -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Import from JSON File</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="import-file" class="form-label">Select JSON File</label>
+                    <input type="file" 
+                           id="import-file" 
+                           class="form-control" 
+                           accept=".json">
+                    <small class="form-text">
+                        File should contain an "incidents" array with incident objects
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Import Options</label>
+                    <div>
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="import-mode" value="append" checked>
+                            Append to existing incidents
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="import-mode" value="replace">
+                            Replace all existing incidents (WARNING: This will delete current data)
+                        </label>
+                    </div>
+                </div>
+
+                <button id="btn-import" class="btn btn-primary" disabled>
+                    Import Incidents
+                </button>
+            </div>
+        </div>
+
+        <!-- JSON Format Guide -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">JSON Format Guide</h2>
+            </div>
+            <div class="card-body">
+                <p style="margin-bottom: 12px;">Your JSON file should follow this structure:</p>
+                <pre style="background: var(--absa-light-gray); padding: 16px; border-radius: var(--radius-sm); overflow-x: auto; font-size: 12px;">{
+  "incidents": [
+    {
+      "title": "Incident title",
+      "description": "Detailed description",
+      "priority": "High",
+      "status": "New",
+      "category": "Banking System",
+      "flexCubeModule": "Loans",
+      "impact": "High",
+      "urgency": "High",
+      "assignedTo": "username",
+      "assignmentGroup": "Core Banking Support Team",
+      "requester": "Name",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "Work note text",
+          "author": "username",
+          "timestamp": "2026-06-02T10:00:00Z"
+        }
+      ]
+    }
+  ]
+}</pre>
+                <p style="margin-top: 12px; font-size: 14px; color: var(--absa-gray);">
+                    <strong>Note:</strong> The sample_incidents.json file in the project folder follows this format.
+                </p>
+            </div>
+        </div>
+
+        <!-- Import Log -->
+        <div class="card" id="import-log-card" style="display: none;">
+            <div class="card-header">
+                <h2 class="card-title">Import Log</h2>
+                <button id="btn-close-log" class="btn btn-secondary btn-sm">Close</button>
+            </div>
+            <div class="card-body">
+                <div id="import-log" style="font-family: monospace; font-size: 12px; white-space: pre-wrap;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="notifications.js"></script>
+    <script>
+        // Check authentication
+        if (!Auth.requireAuth()) {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px;">Redirecting to login...</div>';
+        }
+
+        // Display user info
+        const currentUser = Auth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById('user-info').innerHTML = `
+                ${currentUser.name} (${currentUser.group})<br>
+                <a href="#" onclick="Auth.logout(); window.location.href='login.html'; return false;" 
+                   style="color: var(--absa-red); text-decoration: none;">Logout</a>
+            `;
+        }
+
+        // File selection
+        document.getElementById('import-file').addEventListener('change', (e) => {
+            document.getElementById('btn-import').disabled = !e.target.files.length;
+        });
+
+        // Load sample data
+        document.getElementById('btn-load-sample').addEventListener('click', async () => {
+            try {
+                const response = await fetch('sample_incidents.json');
+                const data = await response.json();
+                
+                if (confirm(`This will add ${data.incidents.length} sample incidents. Continue?`)) {
+                    importIncidents(data.incidents, 'append');
+                }
+            } catch (error) {
+                Notifications.error('Failed to load sample data: ' + error.message);
+            }
+        });
+
+        // Import from file
+        document.getElementById('btn-import').addEventListener('click', () => {
+            const file = document.getElementById('import-file').files[0];
+            if (!file) return;
+
+            const mode = document.querySelector('input[name="import-mode"]:checked').value;
+            
+            if (mode === 'replace' && !confirm('This will DELETE all existing incidents. Are you sure?')) {
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data.incidents || !Array.isArray(data.incidents)) {
+                        throw new Error('Invalid JSON format. Must contain "incidents" array.');
+                    }
+                    importIncidents(data.incidents, mode);
+                } catch (error) {
+                    Notifications.error('Failed to parse JSON: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        // Close log
+        document.getElementById('btn-close-log').addEventListener('click', () => {
+            document.getElementById('import-log-card').style.display = 'none';
+        });
+
+        async function importIncidents(incidents, mode) {
+            const log = [];
+            log.push(`Import started at ${new Date().toLocaleString()}`);
+            log.push(`Mode: ${mode}`);
+            log.push(`Incidents to import: ${incidents.length}\n`);
+
+            try {
+                const result = await IncidentStorage.importData({ incidents }, mode);
+                
+                log.push(`✓ Import completed successfully`);
+                log.push(`\n${'='.repeat(50)}`);
+                log.push(`Import completed at ${new Date().toLocaleString()}`);
+                log.push(`Total incidents in system: ${result.totalIncidents}`);
+                log.push(`Imported: ${incidents.length} incidents`);
+
+                // Show log
+                document.getElementById('import-log').textContent = log.join('\n');
+                document.getElementById('import-log-card').style.display = 'block';
+                document.getElementById('import-log-card').scrollIntoView({ behavior: 'smooth' });
+
+                Notifications.success(`Imported ${incidents.length} incidents successfully!`);
+
+                // Reset form
+                document.getElementById('import-file').value = '';
+                document.getElementById('btn-import').disabled = true;
+
+                // Redirect to incident list after delay
+                setTimeout(() => {
+                    window.location.href = 'incident-list.html';
+                }, 3000);
+
+            } catch (error) {
+                log.push(`\n✗ Fatal error: ${error.message}`);
+                document.getElementById('import-log').textContent = log.join('\n');
+                document.getElementById('import-log-card').style.display = 'block';
+                Notifications.error('Import failed: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

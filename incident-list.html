@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Incidents - ABSA Flex Cube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2h304tOOfM9NNdvQsYYGdUvrZrEMypcy-KQ&s" 
+                     alt="ABSA Logo" class="logo">
+                <div>
+                    <div class="system-title">Flex Cube Core Banking Support</div>
+                    <div class="system-subtitle">Incident Management System</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="incident-list.html" class="active">Incidents</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="import.html">Import</a></li>
+                </ul>
+            </nav>
+            <div id="user-info" style="color: var(--absa-gray); font-size: 12px; text-align: right;"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="flex justify-between align-center flex-wrap gap-2">
+                <div>
+                    <h1 class="page-title">All Incidents</h1>
+                    <p class="page-subtitle">Manage and track all incidents</p>
+                </div>
+                <a href="incident-form.html" class="btn btn-primary">+ Create New Incident</a>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="card">
+            <div class="toolbar">
+                <!-- Search -->
+                <div class="search-box">
+                    <input type="text" 
+                           id="search-input" 
+                           class="search-input" 
+                           placeholder="Search by incident #, title, description, or assignee...">
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-group">
+                    <select id="filter-status" class="form-control">
+                        <option value="all">All Status</option>
+                        <option value="New">New</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+
+                    <select id="filter-priority" class="form-control">
+                        <option value="all">All Priority</option>
+                        <option value="Critical">Critical</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                    <select id="filter-category" class="form-control">
+                        <option value="all">All Category</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Software">Software</option>
+                        <option value="Network">Network</option>
+                        <option value="Banking System">Banking System</option>
+                    </select>
+
+                    <select id="filter-module" class="form-control">
+                        <option value="all">All Modules</option>
+                        <option value="GL">GL - General Ledger</option>
+                        <option value="Customer">Customer</option>
+                        <option value="Loans">Loans</option>
+                        <option value="Deposits">Deposits</option>
+                    </select>
+
+                    <button id="btn-clear-filters" class="btn btn-secondary">Clear Filters</button>
+                    <button id="btn-export-csv" class="btn btn-secondary">Export CSV</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Info -->
+        <div class="card">
+            <div class="flex justify-between align-center mb-2">
+                <div id="results-info">Showing 0 of 0 incidents</div>
+                <div class="flex gap-1 align-center">
+                    <label for="per-page">Per page:</label>
+                    <select id="per-page" class="form-control" style="width: auto;">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Incidents Table -->
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-field="id">Incident # ▼</th>
+                            <th class="sortable" data-field="title">Title</th>
+                            <th class="sortable" data-field="priority">Priority</th>
+                            <th class="sortable" data-field="status">Status</th>
+                            <th class="sortable" data-field="category">Category</th>
+                            <th class="sortable" data-field="flexCubeModule">Module</th>
+                            <th class="sortable" data-field="assignedTo">Assigned To</th>
+                            <th class="sortable" data-field="createdAt">Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incidents-tbody">
+                        <tr>
+                            <td colspan="9" class="text-center">Loading incidents...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Delete</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete incident <strong id="delete-incident-id"></strong>?</p>
+                <p>This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
+                <button id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="notifications.js"></script>
+    <script>
+        if (!Auth.requireAuth()) {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px;">Redirecting to login...</div>';
+        }
+        const currentUser = Auth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById('user-info').innerHTML = `
+                ${currentUser.name}<br>
+                <span style="font-size: 11px;">${currentUser.group}</span><br>
+                <a href="#" onclick="Auth.logout(); window.location.href='login.html'; return false;" 
+                   style="color: var(--absa-red); text-decoration: none; font-size: 11px;">Logout</a>
+            `;
+        }
+    </script>
+    <script src="incident-list.js"></script>
+</body>
+</html>

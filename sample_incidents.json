@@ -1,0 +1,327 @@
+{
+  "incidents": [
+    {
+      "title": "Flex Cube Loans Module Error - Unable to Process Applications",
+      "description": "The Loans module in Flex Cube is returning error code FC-LOAN-502 when attempting to submit new loan applications. This is affecting multiple branches across Gauteng region. Users are unable to complete the application process and customers are experiencing significant delays. Error appears when clicking 'Submit Application' button after completing all required fields.",
+      "priority": "Critical",
+      "status": "In Progress",
+      "category": "Banking System",
+      "flexCubeModule": "Loans",
+      "impact": "Critical",
+      "urgency": "Critical",
+      "assignedTo": "rgovender",
+      "assignmentGroup": "Flex Cube Specialists",
+      "requester": "Branch Manager - Sandton",
+      "resolutionNotes": "Investigation ongoing. Database connection timeout identified. Working with DBA team.",
+      "workNotes": [
+        {
+          "note": "Initial investigation shows database connection pool exhaustion. Restarted application server temporarily.",
+          "author": "rgovender",
+          "timestamp": "2026-06-02T09:15:00Z"
+        },
+        {
+          "note": "Escalated to DBA team. Connection pool settings need to be adjusted.",
+          "author": "rgovender",
+          "timestamp": "2026-06-02T10:30:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Network Connectivity Issues at Cape Town Branch",
+      "description": "Cape Town City Centre branch experiencing intermittent network connectivity. Users report frequent disconnections from core banking system every 10-15 minutes. Affecting approximately 25 workstations. Internet connection is stable but internal network to data center is dropping.",
+      "priority": "High",
+      "status": "New",
+      "category": "Network",
+      "flexCubeModule": "Customer",
+      "impact": "High",
+      "urgency": "High",
+      "assignedTo": "aroberts",
+      "assignmentGroup": "Network Operations",
+      "requester": "IT Coordinator - Cape Town",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "Customer Module - Search Function Slow Performance",
+      "description": "Customer search functionality in Flex Cube taking 30-45 seconds to return results. Normal response time should be 2-3 seconds. Issue started this morning around 08:00. Affecting all users across all branches. Search by account number, ID number, or name all experiencing same delay.",
+      "priority": "High",
+      "status": "In Progress",
+      "category": "Banking System",
+      "flexCubeModule": "Customer",
+      "impact": "High",
+      "urgency": "High",
+      "assignedTo": "cpatel",
+      "assignmentGroup": "Database Administration",
+      "requester": "Call Center Manager",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "Running database performance diagnostics. Found missing index on customer_search table.",
+          "author": "cpatel",
+          "timestamp": "2026-06-02T11:00:00Z"
+        },
+        {
+          "note": "Rebuilding indexes. Testing shows improvement. ETA 30 minutes for full resolution.",
+          "author": "cpatel",
+          "timestamp": "2026-06-02T11:45:00Z"
+        }
+      ]
+    },
+    {
+      "title": "ATM Transaction Posting Delays",
+      "description": "ATM transactions not posting to customer accounts in real-time. Delay observed between 15-30 minutes. Customers calling to complain about balance discrepancies. ATMs showing successful withdrawals but Flex Cube not reflecting transactions immediately. Batch processing appears to be running instead of real-time posting.",
+      "priority": "Critical",
+      "status": "Resolved",
+      "category": "Banking System",
+      "flexCubeModule": "Customer",
+      "impact": "Critical",
+      "urgency": "Critical",
+      "assignedTo": "bvanzyl",
+      "assignmentGroup": "Core Banking Support Team",
+      "requester": "ATM Operations Manager",
+      "resolutionNotes": "Interface service between ATM switch and Flex Cube was stuck in batch mode due to configuration error. Reset service to real-time mode. All pending transactions processed. Monitoring for 24 hours to ensure stability.",
+      "workNotes": [
+        {
+          "note": "Checked ATM switch logs - transactions being sent successfully to Flex Cube.",
+          "author": "bvanzyl",
+          "timestamp": "2026-06-01T14:20:00Z"
+        },
+        {
+          "note": "Found interface service configuration issue. Service was in batch mode instead of real-time.",
+          "author": "bvanzyl",
+          "timestamp": "2026-06-01T14:45:00Z"
+        },
+        {
+          "note": "Reconfigured service to real-time mode. Processing backlog of 1,247 transactions.",
+          "author": "bvanzyl",
+          "timestamp": "2026-06-01T15:10:00Z"
+        },
+        {
+          "note": "All transactions posted. System back to normal operation. Will monitor for next 24 hours.",
+          "author": "bvanzyl",
+          "timestamp": "2026-06-01T15:35:00Z"
+        }
+      ]
+    },
+    {
+      "title": "General Ledger Month-End Report Generation Failure",
+      "description": "Month-end GL reports failing to generate for May 2026. Report job starts but terminates with error GL-RPT-905 after approximately 45 minutes. This is blocking month-end close process. Finance team unable to proceed with reconciliation. Previous month reports generated successfully with same parameters.",
+      "priority": "Critical",
+      "status": "In Progress",
+      "category": "Banking System",
+      "flexCubeModule": "GL",
+      "impact": "Critical",
+      "urgency": "High",
+      "assignedTo": "kkruger",
+      "assignmentGroup": "Flex Cube Specialists",
+      "requester": "Finance Director",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "Error GL-RPT-905 indicates memory overflow during report generation. May data volume larger than previous months.",
+          "author": "kkruger",
+          "timestamp": "2026-06-02T08:00:00Z"
+        },
+        {
+          "note": "Increased JVM heap size from 4GB to 8GB. Retrying report generation.",
+          "author": "kkruger",
+          "timestamp": "2026-06-02T09:30:00Z"
+        },
+        {
+          "note": "Report generation still failing. Engaging Oracle Flex Cube support for advanced troubleshooting.",
+          "author": "kkruger",
+          "timestamp": "2026-06-02T12:15:00Z"
+        }
+      ]
+    },
+    {
+      "title": "User Account Lockouts - Multiple Users Affected",
+      "description": "Approximately 15 users experiencing account lockouts despite entering correct passwords. Lockout occurring after first login attempt. Password reset not resolving issue - accounts lock again immediately. Affecting users across different branches and departments. Security logs show no suspicious activity.",
+      "priority": "High",
+      "status": "New",
+      "category": "Software",
+      "flexCubeModule": "Customer",
+      "impact": "Medium",
+      "urgency": "High",
+      "assignedTo": "mdejager",
+      "assignmentGroup": "Security Team",
+      "requester": "Service Desk Manager",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "Deposits Module - Interest Calculation Discrepancy",
+      "description": "Interest calculation for savings accounts showing discrepancies for certain account types. Calculated interest rates are 0.5% lower than configured rates for Premium Savings accounts. Standard savings accounts calculating correctly. Issue identified during routine audit. Approximately 2,500 accounts affected dating back to start of current quarter.",
+      "priority": "High",
+      "status": "New",
+      "category": "Banking System",
+      "flexCubeModule": "Deposits",
+      "impact": "High",
+      "urgency": "Medium",
+      "assignedTo": "fmolefe",
+      "assignmentGroup": "Flex Cube Specialists",
+      "requester": "Compliance Manager",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "Printing Service Failure for Account Statements",
+      "description": "Automated printing service for monthly account statements failing. Print queue showing jobs as 'Error' status. Manual print from individual screens working fine. Affecting batch printing for approximately 50,000 statements scheduled for dispatch. Print spooler service running but not processing Flex Cube print jobs.",
+      "priority": "Medium",
+      "status": "In Progress",
+      "category": "Hardware",
+      "flexCubeModule": "Customer",
+      "impact": "Medium",
+      "urgency": "Medium",
+      "assignedTo": "jmthembu",
+      "assignmentGroup": "IT Infrastructure Team",
+      "requester": "Operations Supervisor",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "Print spooler service restarted. Test print successful but batch jobs still failing.",
+          "author": "jmthembu",
+          "timestamp": "2026-06-02T13:00:00Z"
+        },
+        {
+          "note": "Found corrupted print driver. Reinstalling printer drivers on print server.",
+          "author": "jmthembu",
+          "timestamp": "2026-06-02T13:45:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Database Performance Degradation During Peak Hours",
+      "description": "Flex Cube database experiencing significant performance degradation during peak hours (09:00-11:00 and 14:00-16:00). Query response times increasing from average 50ms to 800ms. Affecting all modules. CPU utilization on database server reaching 95% during peak times. Outside peak hours, performance is normal. Issue started 3 days ago.",
+      "priority": "High",
+      "status": "New",
+      "category": "Banking System",
+      "flexCubeModule": "GL",
+      "impact": "High",
+      "urgency": "Medium",
+      "assignedTo": "dvanwyk",
+      "assignmentGroup": "Database Administration",
+      "requester": "IT Manager",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "Mobile Banking Integration - Transaction Sync Delays",
+      "description": "Mobile banking app users reporting that transactions initiated through app are not appearing in Flex Cube for 5-10 minutes. Real-time sync expected but experiencing delays. Web banking integration working fine - only mobile channel affected. Approximately 1,200 transactions per hour affected during business hours.",
+      "priority": "High",
+      "status": "In Progress",
+      "category": "Banking System",
+      "flexCubeModule": "Customer",
+      "impact": "High",
+      "urgency": "High",
+      "assignedTo": "nmbatha",
+      "assignmentGroup": "Application Support",
+      "requester": "Digital Banking Manager",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "Mobile API gateway logs show increased latency. Investigating middleware layer.",
+          "author": "nmbatha",
+          "timestamp": "2026-06-02T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Backup Job Failure - Core Banking Database",
+      "description": "Nightly backup job for core banking database failing for past 2 nights. Backup initiates but terminates with error after approximately 2 hours. Last successful backup was 2 days ago. Current database size 2.8TB. Backup server has 8TB free space available. Error logs indicate possible network timeout during backup transmission.",
+      "priority": "Critical",
+      "status": "New",
+      "category": "Software",
+      "flexCubeModule": "GL",
+      "impact": "Critical",
+      "urgency": "High",
+      "assignedTo": "pjoubert",
+      "assignmentGroup": "Database Administration",
+      "requester": "Infrastructure Manager",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "Loan Payment Processing - Incorrect Account Crediting",
+      "description": "Loan payment transactions crediting wrong loan accounts in some cases. Customer payments being applied to different customer accounts. Approximately 8 instances identified so far today. Payment amounts are correct but account numbers being swapped. Manual correction required for each instance. Data entry screens showing correct information but backend processing applying to wrong accounts.",
+      "priority": "Critical",
+      "status": "New",
+      "category": "Banking System",
+      "flexCubeModule": "Loans",
+      "impact": "Critical",
+      "urgency": "Critical",
+      "assignedTo": "jwilliams",
+      "assignmentGroup": "Flex Cube Specialists",
+      "requester": "Loans Manager",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "Report Server Disk Space Critical",
+      "description": "Report server disk space at 98% capacity. Automated report generation failing due to insufficient disk space. Historical reports accumulating and not being archived properly. Need immediate cleanup and implementation of automated archival process. Server has 500GB capacity with only 10GB remaining.",
+      "priority": "High",
+      "status": "In Progress",
+      "category": "Hardware",
+      "flexCubeModule": "GL",
+      "impact": "Medium",
+      "urgency": "High",
+      "assignedTo": "sndlovu",
+      "assignmentGroup": "IT Infrastructure Team",
+      "requester": "Operations Manager",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "Identified 200GB of old reports older than 6 months. Archiving to tape storage.",
+          "author": "sndlovu",
+          "timestamp": "2026-06-02T11:30:00Z"
+        },
+        {
+          "note": "Archived 180GB so far. Disk space now at 70%. Continuing cleanup.",
+          "author": "sndlovu",
+          "timestamp": "2026-06-02T14:00:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Email Notifications Not Being Sent",
+      "description": "Flex Cube email notification service not sending emails for transaction alerts, statement notifications, and system alerts. Email service running but queue not processing. Approximately 5,000 emails pending in queue. SMTP server connection successful when tested manually. Issue started after last night's maintenance window.",
+      "priority": "Medium",
+      "status": "New",
+      "category": "Software",
+      "flexCubeModule": "Customer",
+      "impact": "Medium",
+      "urgency": "Medium",
+      "assignedTo": "emoyo",
+      "assignmentGroup": "Application Support",
+      "requester": "Customer Service Manager",
+      "resolutionNotes": "",
+      "workNotes": []
+    },
+    {
+      "title": "VPN Connection Failures for Remote Users",
+      "description": "Remote users unable to connect to VPN for Flex Cube access. Connection attempts timing out after authentication. Approximately 30 remote workers affected. Local office users not experiencing any issues. VPN server resources showing normal utilization. Started at 08:00 this morning.",
+      "priority": "High",
+      "status": "In Progress",
+      "category": "Network",
+      "flexCubeModule": "Customer",
+      "impact": "Medium",
+      "urgency": "High",
+      "assignedTo": "mradebe",
+      "assignmentGroup": "Network Operations",
+      "requester": "IT Support Lead",
+      "resolutionNotes": "",
+      "workNotes": [
+        {
+          "note": "VPN concentrator showing high number of stale sessions. Clearing session table.",
+          "author": "mradebe",
+          "timestamp": "2026-06-02T09:00:00Z"
+        },
+        {
+          "note": "Session table cleared. Testing connections. 50% of users can now connect.",
+          "author": "mradebe",
+          "timestamp": "2026-06-02T09:30:00Z"
+        }
+      ]
+    }
+  ]
+}
